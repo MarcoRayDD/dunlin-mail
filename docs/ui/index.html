@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dunlin Mail · 智能看板（交互原型）</title>
+  <link rel="icon" href="../../assets/branding/favicon.ico">
+  <link rel="stylesheet" href="inbox.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="inbox.js"></script>
+  <script defer src="notifications.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="identity">
+      <button id="home" aria-label="Dunlin Mail 主页"><img class="logo" src="../../assets/branding/dunlin-mail-logo.svg" alt="Dunlin Mail"></button>
+      <button class="icon" data-do="menu" aria-label="切换侧栏" data-icon="panel"></button>
+    </div>
+    <div class="headtools">
+      <div class="searchbox">
+        <span data-icon="search"></span>
+        <input type="search" id="search" placeholder="搜索邮件、联系人或附件名" aria-label="全文搜索" autocomplete="off">
+        <kbd id="searchkey">/</kbd>
+        <button class="icon" data-do="filters" data-icon="filter" aria-label="搜索条件"></button>
+      </div>
+      <div class="spacer"></div>
+      <button id="sync" class="sync quiet" data-do="index" aria-label="查看索引与账户状态"><i></i>已同步</button>
+      <div class="sep"></div>
+      <button class="icon" id="notifications" data-do="notifications" data-icon="bell" aria-label="通知设置" aria-haspopup="dialog"></button>
+      <button class="icon" data-do="theme" data-icon="appearance" aria-label="选择主题"></button>
+      <button class="icon" data-do="settings" data-icon="settings" aria-label="偏好设置"></button>
+      <button class="profile" data-do="account" aria-label="切换邮箱账户"></button>
+    </div>
+  </header>
+  <main>
+    <aside id="sidebar" aria-label="邮箱导航">
+      <button data-do="assistant" class="primary ai-start"><span data-icon="spark"></span>Dunlin 助手<kbd>Ctrl J</kbd></button>
+      <div id="navigation"></div>
+      <button class="automation" data-do="automation" aria-label="L2 自动整理活动">
+        <svg viewBox="0 0 220 80" preserveAspectRatio="none" class="waves" aria-hidden="true"><g id="contours"></g></svg>
+        <span class="auto-title"><span data-icon="spark"></span>自动整理 <b>L2</b><i id="state-dot"></i></span>
+        <span class="auto-count" id="auto-count"></span>
+      </button>
+    </aside>
+    <div id="shade" data-do="menu"></div>
+    <section id="dashboard" aria-label="智能看板" hidden></section>
+    <section id="browse" aria-label="邮件列表">
+      <div class="list-head"><div class="heading"><h1 id="folder"></h1><span class="count" id="total"></span><div class="spacer"></div><button data-do="sort" class="icon" aria-label="更改邮件排序" data-icon="sort"></button></div>
+        <div id="tabs" role="group" aria-label="快速筛选"></div>
+      </div>
+      <div id="letters"></div>
+    </section>
+    <section id="reader" aria-label="邮件正文"></section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-name"></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <noscript>请在浏览器中启用 JavaScript，体验 Dunlin Mail 的本地演示。</noscript>
+</body>
+</html>

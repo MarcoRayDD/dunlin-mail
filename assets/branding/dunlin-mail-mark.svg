@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="120" viewBox="0 0 144 120" role="img" aria-label="Dunlin Mail">
+  <g transform="translate(-3 3)">
+    <path fill="#54B1FF" fill-rule="evenodd" d="M9 42 Q11 32 25 32 H36 L23 10 Q70 10 92 39 L60 74Z"/>
+    <path fill="#2754F4" fill-rule="evenodd" d="M23 10 Q70 10 92 39 L60 74Z"/>
+    <path fill="#377FFC" fill-rule="evenodd" d="M36 32 H85.9 Q89.2 35.2 92 39 L60 74Z"/>
+    <path fill="#2754F4" fill-rule="evenodd" d="M8 51 L53 80 Q60 84.5 67 78 L99 45 C108 35 119 35 127 44 Q138 47 143 52 L122 50 L108 78 C99 96 88 103 68 103 H26 Q8 103 8 85Z M112 40.5 Q113 47 120 48 Q113 49 112 55.5 Q111 49 104 48 Q111 47 112 40.5Z"/>
+  </g>
+</svg>
