@@ -1,0 +1,97 @@
+:root {
+  font-family: 'Segoe UI Variable Text', 'Microsoft YaHei UI', sans-serif;
+  color: #101d37;
+  background: #f6f8fc;
+  --flight-blue: #2754f4;
+}
+
+body { margin: 0; }
+
+main {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr clamp(145px, 34vh, 38vw);
+  background: linear-gradient(white, #f2f7ff 60%, #d7e8ff);
+}
+
+main::after {
+  content: '';
+  background: url('../docs/ui/tidelands.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 38%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 4vw;
+}
+
+section {
+  align-self: center;
+  text-align: center;
+  padding: 18px 0 12px;
+}
+
+.icon {
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 10px 14px rgb(39 84 244 / 18%));
+}
+
+h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(34px, 6vh, 52px);
+  letter-spacing: 0.06em;
+}
+
+.slogan {
+  margin: 0;
+  color: #405675;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+}
+
+.edition {
+  margin: 24px 0 0;
+  color: #526684;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: #405675;
+  background: transparent;
+  cursor: pointer;
+}
+
+button:hover { color: var(--flight-blue); background: #eaf1ff; }
+button:focus-visible { outline: 2px solid var(--flight-blue); outline-offset: 3px; }
+
+dialog {
+  max-width: min(360px, 72vw);
+  padding: 28px;
+  border: none;
+  border-radius: 18px;
+  color: inherit;
+  box-shadow: 0 20px 60px rgb(16 29 55 / 16%);
+}
+
+dialog::backdrop { background: rgb(16 29 55 / 30%); }
+h2 { margin: 0; font-size: 21px; }
+dialog p { color: #405675; font-size: 14px; line-height: 1.7; }
+form { text-align: right; }
+form button { padding-inline: 24px; background: var(--flight-blue); color: white; }
+form button:hover { color: white; background: #183cd9; }
+
+@media (max-height: 590px) {
+  header { padding-block: 12px; }
+  .icon { width: 64px; height: 64px; }
+  h1, .edition { margin-top: 12px; }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "主窗口仅可读取应用版本。",
+  "windows": ["main"],
+  "permissions": ["core:app:allow-version"]
+}

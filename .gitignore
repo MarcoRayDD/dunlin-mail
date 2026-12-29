@@ -39,6 +39,7 @@ credentials.json
 .dunlin/
 
 # Editor and OS files
+.zcode/
 .vscode/*
 !.vscode/extensions.json
 .idea/

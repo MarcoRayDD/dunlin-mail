@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dunlin Mail",
+  "version": "../package.json",
+  "identifier": "io.github.macroray19.dunlinmail",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "滨鹬邮箱 · Dunlin Mail",
+        "width": 1080,
+        "height": 700,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "targets": ["nsis"],
+    "icon": [
+      "../assets/branding/dunlin-mail-icon-128.png",
+      "../assets/branding/dunlin-mail-icon.ico"
+    ]
+  }
+}
