@@ -230,3 +230,56 @@ input[type=checkbox] {accent-color:var(--blue)}
 #test-result small {font-variant-numeric:tabular-nums}
 @media(max-width:760px){#notifications {width:27px}.notifications .inner{padding:16px}.test-notification{padding:12px}.test-actions .primary{padding-inline:9px}}
 @media(forced-colors:active){#notify-options .notify-switch input {appearance:auto}}
+
+/* Keep the action and its source in separate columns, even on narrow screens. */
+.work-switch,.work-links {display:flex;align-items:center;gap:10px;color:var(--copy)}
+.work-switch {gap:16px;margin-bottom:6px;min-height:38px}
+.work-switch [aria-pressed] {font-size:16px;font-weight:640;color:var(--muted);gap:6px}
+.work-switch [aria-pressed=true] {color:var(--ink)}
+.work-switch [aria-pressed=true] svg,.work-switch button:hover,.work-switch .secondary {color:var(--blue)}
+.work-switch .secondary {min-height:32px;font-size:13px;padding:6px 11px;gap:5px;border-color:var(--keyline)}
+.work-item {align-items:start;gap:9px;padding-inline:0 5px}
+.work-item .task-check {color:var(--soft);margin-top:-5px}
+.work-item .task-check:hover {color:var(--blue);background:var(--nav)}
+.work-item .task-copy {overflow-wrap:anywhere}
+.work-item .task-copy:hover strong {color:var(--blue)}
+.work-item .excerpt {display:-webkit-box}
+.work-item .byline {gap:6px 12px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:normal}
+.work-item .byline span {display:inline-flex;align-items:center;gap:4px;margin:0}
+.source-link {align-self:center}
+.source-link button {gap:8px;text-align:left;font-size:13px;color:var(--copy);border-radius:9px;padding:6px}
+.source-link button:hover {background:var(--hover);color:var(--blue)}
+.source-link .avatar {width:30px;height:30px;font-size:12px}
+.source-link button>svg {width:14px;color:var(--muted)}
+.source-link small {display:block;font-size:11px;margin-top:2px}
+.linked-work {margin:0 0 18px;border-block:1px solid var(--line);padding:7px 0}
+.linked-work .row-action {padding:6px 5px;border:none;font-size:13px}
+.linked-work .row-action:hover {background:var(--hover);border-radius:7px}
+.work-links {flex-wrap:wrap;gap:5px 8px;font-size:13px;overflow-wrap:anywhere}
+.work-links svg {height:16px;width:16px}
+.work-links .text {gap:4px;padding:5px 3px}
+.work-links [data-do=task-track] {font-size:12px;color:var(--muted)}
+#task-form {display:grid;gap:14px;min-width:0}
+#task-form input[type=datetime-local] {width:100%;min-width:0;background:var(--tint);border-radius:9px;padding:9px 11px;border:1px solid var(--line)}
+#task-form .actions {position:sticky;bottom:0;background:var(--canvas);padding:10px 0;margin:0;gap:6px}
+#task-form .actions button {padding-inline:12px}
+#sheet blockquote {border-left:3px solid var(--keyline);color:var(--copy);padding:4px 12px;margin:5px 0;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+#sheet .inner,#sheet .inner label {grid-template-columns:minmax(0,1fr)}
+#sheet .log-item small {line-height:1.6}
+#sheet .log-item .text {padding:4px 0}
+#sheet .log-item b {display:block;margin:3px 0}
+@media(max-width:760px){
+  .work-switch {gap:10px;margin-bottom:0}
+  .work-switch [aria-pressed] {font-size:14px;gap:4px}
+  .work-switch svg {width:16px}
+  .work-switch .secondary {padding:5px 7px;font-size:12px;gap:2px}
+  .work-item {grid-template-columns:26px minmax(0,1fr);gap:6px;padding-right:0}
+  .work-item .task-check {width:26px;height:31px}
+  .source-link {grid-column:2}
+  .source-link button {padding:2px 0;font-size:12px;gap:6px;white-space:normal}
+  .source-link small {display:inline;margin-left:6px}
+  .source-link .avatar {width:22px;height:22px}
+  .work-item .byline {font-size:11px;gap:4px 8px}
+  #notice {width:max-content}
+}
+@media(max-width:365px){.work-switch [aria-pressed] svg,.linked-work .text svg{display:none}.work-switch{gap:8px}}

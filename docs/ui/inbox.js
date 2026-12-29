@@ -2,6 +2,7 @@
 // Offline demo. Only interface and notification preferences are persisted.
 const $ = id => document.getElementById(id);
 const paths = {
+  circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
   bell:'M6 9a6 6 0 0 1 12 0c0 5 2.5 6 2.5 8h-17C3.5 15 6 14 6 9ZM10 20q2 3 4 0',
   dashboard:'M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z',
   appearance:'M12 21a9 9 0 1 1 0-18c5 0 9 3.5 9 8 0 3-2 4-4 4h-2a1.7 1.7 0 0 0-1.4 2.6Q16 21 12 21ZM7 11h.3M10 7.5h.3M15 7.5h.3M17.5 11h.3',
@@ -48,7 +49,7 @@ function icon(name) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${content}</svg>`;
 }
 const esc = str => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn = (action, label, glyph, cls='icon', value='') => `<button class="${cls}" data-do="${action}" data-value="${esc(value)}" title="${esc(label)}" aria-label="${esc(label)}">${glyph ? icon(glyph) : ''}${cls.split(' ').includes('icon')?'':esc(label)}</button>`;
+const btn = (action, label, glyph, cls='icon', value='') => `<button type="button" class="${cls}" data-do="${action}" data-value="${esc(value)}" title="${esc(label)}" aria-label="${esc(label)}">${glyph ? icon(glyph) : ''}${cls.split(' ').includes('icon')?'':esc(label)}</button>`;
 const accounts = [
   ['腾讯企业邮','lin@shore.example.com','#386df3','企'],['QQ 邮箱','lin@qq.example.com','#13a8de','Q'],
   ['163 邮箱','lin@163.example.com','#e24451','易'],['126 邮箱','lin@126.example.com','#10a57d','邮']
@@ -56,13 +57,13 @@ const accounts = [
 const palette = {工作:'#4677ff', 财务:'#f4a337', 订阅:'#976df1', 出行:'#15b995'};
 const folders = {inbox:['收件箱','inbox'], reply:['待回复','reply'], star:['星标邮件','star'], later:['稍后处理','later'], draft:['草稿箱','draft'], archive:['本地归档','archive']};
 const letters = [
-  {name:'陈知夏',email:'zhixia@tideline.example.com',time:'10:42',account:0,tag:'工作',reply:true,unread:true,
+  {name:'陈知夏',email:'zhixia@tideline.example.com',time:'10:42',account:0,tag:'工作',unread:true,
    title:'冬季候鸟观测计划 · 行程确认',teaser:'本周六的观测路线和集合时间已经确定，期待你的加入。',image:true,
    body:['林川，你好！','这周六我们去东滩看候鸟吧。最近一批滨鹬已经抵达，早晨退潮时，能在浅滩上看到它们成群起飞。','我们计划早上 6:30 在湿地公园南门集合，沿芦苇栈道步行到观鸟台，预计 10:00 前返回。记得带上望远镜和防风外套。','麻烦你在周四前回复是否参加，我好提前安排车辆。'],
    summary:'周六 06:30 在东滩湿地公园南门集合，预计 10:00 返回。请在周四前确认是否参加。',signature:'陈知夏　/　潮汐自然观察社',
    file:'东滩观鸟路线图.pdf',size:'2.4 MB',suggestion:'知夏，你好！\n\n谢谢你发来行程。我会在周四前确认是否参加，到时再和你联系。\n\n林川'},
   {name:'Figma',review:true,email:'updates@figma.example.com',account:0,time:'10:16',tag:'工作',unread:true,logo:'figma',title:'「海岸线」设计文件有 3 条新评论',teaser:'王青在「阅读器 · 新版布局」中提到了你',body:['王青在「阅读器 · 新版布局」中提到了你。','三栏布局在小屏上的阅读效果很好，建议再试一下隐藏侧栏后的间距。另两条评论与深色主题的分隔线有关。'],summary:'有 3 条新评论，主要涉及侧栏间距和深色模式。'},
-  {name:'陆远',email:'yuan@studio.example.com',time:'09:48',account:0,tag:'工作',reply:true,star:true,title:'品牌手册终稿，请查收',teaser:'这版更新了图标和字体，附上交付清单。',file:'品牌资产交付清单.pdf',size:'804 KB',body:['林川，早上好！','这版更新了图标和字体，附上交付清单。深色背景上的字标也已经调整过，辛苦看看小尺寸效果。','合同里列出的三个交付项都已包含，请在本周五之前给我反馈。'],summary:'品牌手册与交付清单已更新，周五前需反馈小尺寸图标效果。'},
+  {name:'陆远',email:'yuan@studio.example.com',time:'09:48',account:0,tag:'工作',star:true,title:'品牌手册终稿，请查收',teaser:'这版更新了图标和字体，附上交付清单。',file:'品牌资产交付清单.pdf',size:'804 KB',body:['林川，早上好！','这版更新了图标和字体，附上交付清单。深色背景上的字标也已经调整过，辛苦看看小尺寸效果。','合同里列出的三个交付项都已包含，请在本周五之前给我反馈。'],summary:'品牌手册与交付清单已更新，周五前需反馈小尺寸图标效果。'},
   {name:'GitHub',email:'dev@github.example.com',account:1,time:'09:21',tag:'订阅',logo:'code',unread:true,title:'[shoreline] Release v2.4.0',teaser:'A new version is available. See what changed…',body:['A new version of shoreline is available.','This release improves offline support, adds keyboard navigation, and fixes a rendering issue in dark mode.'],summary:'新版本改进了离线支持、键盘导航以及深色模式的显示。'},
   {name:'许小满',review:true,email:'man@print.example.com',account:0,time:'08:56',tag:'财务',title:'十二月印刷费用对账单',teaser:'附件中是本月印刷项目的费用明细，请核对。',file:'12月对账单.xlsx',size:'86 KB',body:['林川，你好！','附件中是本月印刷项目的费用明细，包含样张打样和折页装订。实际印刷数已按合同附件的最新数量结算。','如有疑问，请随时联系我。'],summary:'本月对账单包含打样和装订两项费用，按合同最新数量结算。'},
   {name:'岛屿来信',email:'letter@isle.example.com',time:'08:12',account:2,tag:'订阅',logo:'isle',title:'岛屿来信 028｜冬天的海岸',teaser:'从港口沿着海堤走，风里有一点盐的味道。',body:['从港口沿着海堤走，风里有一点盐的味道。','这期来信里，我们记录了三段沿海步道、一间旧书店和一座修复中的小灯塔。'],summary:'本期手记推荐三段沿海步道和港口旧书店。'},
@@ -71,16 +72,16 @@ const letters = [
   {name:'读写周刊',email:'weekly@read.example.com',account:2,time:'14:30',day:'昨天',tag:'订阅',logo:'weekly',title:'第 52 期 · 一年里的十二本书',teaser:'编辑部选择了今年最想重读的十二本书。',body:['编辑部选择了今年最想重读的十二本书。','这次从一本关于湿地的自然笔记开始，邀请你和我们一起观察身边的四季。'],summary:'编辑部年度书单已发布，主题是自然和旅行。'},
   {name:'宋知行',email:'xing@atelier.example.com',account:1,time:'11:22',day:'昨天',tag:'工作',title:'新的拍摄方案',teaser:'请查看新的勘景安排。',body:['请查看新的勘景安排。','摄影棚的合同已经归档，现场拍摄时间先定在一月中旬。'],draft:'知行，你好！\n\n谢谢你发来的拍摄安排，我看完后再回复。',summary:'现场拍摄暂定一月中旬。'},
   {name:'潮汐日报',email:'news@tide.example.com',account:2,time:'08:02',tag:'订阅',logo:'isle',view:'archive',title:'本周滩涂观察记录',teaser:'本周记录到 42 种鸟类。',body:['本周共记录到 42 种鸟类，其中包括滨鹬、白鹭和黑尾塍鹬。'],summary:'本周记录到 42 种鸟类。'},
-  {name:'行旅手记',remind:'明早 09:00',email:'journey@notes.example.com',account:3,time:'07:36',tag:'出行',logo:'plane',view:'later',title:'出行前的行李清单',teaser:'打包时，别忘记这些物品。',body:['打包时，别忘记望远镜、充电器和防风外套。'],summary:'出门前检查观测设备和衣物。'}
-].map((m,id)=>({id,view:'inbox',day:'今天',star:false,reply:false,review:false,completed:false,draft:'',...m}));
+  {name:'行旅手记',email:'journey@notes.example.com',account:3,time:'07:36',tag:'出行',logo:'plane',title:'出行前的行李清单',teaser:'打包时，别忘记这些物品。',body:['打包时，别忘记望远镜、充电器和防风外套。'],summary:'出门前检查观测设备和衣物。'}
+].map((m,id)=>({id,view:'inbox',day:'今天',star:false,review:false,dismissed:false,tracking:true,reminder:null,draft:'',...m}));
 let current=0, folder='inbox', account=-1, tab=0, reverse=false, query='', selectedTag='', timer, nextID=letters.length;
-let edits=new Map();
 const automation=[true,false,true,true];
-const history=[
-  {id:0,key:'reply',before:false,after:true,title:'加入待回复',reason:'需要在周四前确认行程'},
-  {id:10,key:'view',before:'inbox',after:'archive',title:'移入本地归档',reason:'命中订阅周报模板'},
-  {id:11,key:'view',before:'inbox',after:'later',title:'移至稍后处理',reason:'非紧急出行提醒'}
-];
+const timeline=[];
+let operationSeq=0, eventSeq=0;
+const nextEventId=()=>`event-${++eventSeq}`;
+const snoozeTimes={'今天 16:00':'2026-12-28T16:00','明早 09:00':'2026-12-29T09:00','下周一 09:00':'2027-01-04T09:00'};
+const newReminder=at=>at?{at,eventId:nextEventId()}:null;
+const shortTime=at=>at.slice(5).replace('-','/').replace('T',' ');
 const search=$('search'), sheet=$('sheet');
 const photo=(i)=>{
   const [bg,shirt,hair,skin]=[['#f8d8c6','#227873','#362c38','#ffdfc7'],['#c8def1','#5462a8','#293249','#ffdbb4'],['#ffe3b6','#cf714e','#523c35','#ffddb5'],['#d4e5ff','#365186','#232d3b','#e9b18e']][i%4];
@@ -97,9 +98,9 @@ function avatar(m) {
 const byId=id=>letters.find(m=>m.id===id);
 const message=()=>byId(current);
 const inAccount=m=>account<0||m.account===account;
-const inFolder=(m,f)=>['inbox','archive','later'].includes(f)?m.view===f:f==='reply'?m.reply&&!m.completed&&m.view==='inbox':!!m[f];
+const inFolder=(m,f)=>['inbox','archive','later'].includes(f)?m.view===f:f==='reply'?needsReply(m):!!m[f];
 const totalFor=f=>letters.filter(m=>inAccount(m)&&inFolder(m,f)&&(f!=='inbox'||m.unread)).length;
-const currentActions=()=>history.filter(a=>!a.undone&&!a.manual&&inAccount(byId(a.id)));
+const currentActions=()=>timeline.filter(a=>!a.undone&&a.kind==='L2'&&inAccount(a));
 const accountBadge=a=>`<span class="acct" style="--c:${a[2]}">${a[3]}</span>`;
 const termList=()=>query.match(/(?:[^\s"]+|"[^"]*")+/g)||[];
 function matches(m,term) {
@@ -173,9 +174,10 @@ function reader(rows) {
   </div>
   <div class="scroll"><article>
     <div class="message-top"><h2>${highlight(m.title)}</h2><div class="spacer"></div>${btn('star',m.star?'取消星标':'添加星标','star','icon '+(m.star?'starred':''))}</div>
-    <div class="tags"><button class="tag" data-do="tags">${esc(m.tag)}</button>${inFolder(m,'reply')?`<button class="tag warm" data-do="resolve">${icon('reply')}待回复</button>`:''}${m.view!=='inbox'?`<span class="tag green">${m.view==='later'?m.remind||'稍后处理':'本地归档'}</span>`:''}</div>
+    <div class="tags"><button class="tag" data-do="tags">${esc(m.tag)}</button>${inFolder(m,'reply')?`<button class="tag warm" data-do="resolve">${icon('reply')}待回复</button>`:''}${m.view!=='inbox'?`<span class="tag green">${m.view==='later'?m.reminder?shortTime(m.reminder.at):'稍后处理':'本地归档'}</span>`:''}</div>
     <div class="from">${avatar(m)}<div class="truncate"><strong>${esc(m.name)}</strong><small class="address">${m.email}</small><div class="recipient">发给我 · ${accounts[m.account][0]}</div></div><div class="spacer"></div><time>${m.day} ${m.time}</time></div>
     ${activeDraft?`<div class="summary"><b>本地草稿</b><p style="white-space:pre-wrap">${esc(m.draft)}</p></div>`:`<div class="summary"><button data-do="summary" aria-expanded="true">${icon('spark')}Dunlin 摘要<span class="spacer"></span>${icon('up')}</button><p>${esc(m.summary)}</p></div>`}
+    ${linkedTasks(m)}
     ${m.image?'<img class="banner" src="tidelands.webp" alt="晨光下飞过东滩湿地的候鸟">':''}
     <div class="body">${m.body.map(t=>`<p>${highlight(t)}</p>`).join('')}</div>
     ${m.signature?`<div class="signature">${esc(m.signature)}</div>`:''}
@@ -188,46 +190,92 @@ function announce(text,undo='') {
   notice.innerHTML=esc(text)+(undo?btn('undo','撤销','undo','text',undo):'');
   timer=setTimeout(()=>notice.hidden=true,4500);
 }
-function change(m,key,value,title,reason='手动处理',batch=null) {
-  if(m[key]===value) return;
-  const a={id:m.id,key,before:m[key],after:value,title,reason,batch,manual:reason==='手动处理'};
-  history.unshift(a); m[key]=value;
-  if(a.manual&&!batch){render();announce(title,'last');}
-  return a;
+// Operations are addressed by immutable IDs, never by the current timeline position.
+function record(aid,title,fields={}) {
+  const entry={operationId:`op-${++operationSeq}`,batchId:null,account:aid,title,
+    time:new Date().toLocaleTimeString('zh-CN',{hour12:false}),kind:'本地',...fields};
+  timeline.unshift(entry);
+  return entry;
 }
-function undo(index) {
-  const a=history[index];
-  if(!a)return false;
-  const m=byId(a.id);
-  if(a.undone||m[a.key]!==a.after||history.slice(0,index).some(b=>!b.undone&&b.id===a.id&&b.key===a.key))return false;
-  m[a.key]=a.before;a.undone=true;return true;
+function change(target,patch,title,options={}) {
+  if(!target||!inAccount(target))return;
+  if(patch.view&&patch.view!=='later')patch={...patch,reminder:null};
+  const before={},after={};
+  for(const [key,value] of Object.entries(patch)){
+    if(target[key]===value)continue;
+    before[key]=target[key];after[key]=value;
+  }
+  if(!Object.keys(after).length)return;
+  Object.assign(target,after);
+  const entry=record(target.account,title,{mailId:target.mailId??target.id,taskId:target.taskId,
+    before,after,...options});
+  if(!entry.batchId&&entry.kind!=='L2'&&!options.quiet){render();announce(title,entry.operationId);}
+  return entry;
 }
+function canUndo(entry){
+  if(!entry?.after||entry.undone||entry.locked||!inAccount(entry))return false;
+  const target=entry.taskId?taskById(entry.taskId):byId(entry.mailId);
+  if(!target)return false;
+  if(entry.before.reminder&&hasFired(entry.before.reminder)&&entry.before.status==='snoozed')return false;
+  const keys=Object.keys(entry.after);
+  if(keys.some(key=>target[key]!==entry.after[key]))return false;
+  if(entry.after.reminder&&hasFired(entry.after.reminder))return false;
+  if(entry.after.active&&timeline.some(a=>a.relatedTask===entry.taskId&&!a.undone&&a.after))return false;
+  // A subsequent edit can have returned to the same value. Protect it as well.
+  return !timeline.slice(0,timeline.indexOf(entry)).some(other=>!other.undone&&other.after&&
+    other.taskId===entry.taskId&&other.mailId===entry.mailId&&
+    (entry.after.active||keys.some(k=>Object.hasOwn(other.after,k))));
+}
+function undo(operationId){
+  const entry=timeline.find(a=>a.operationId===operationId);
+  if(!canUndo(entry))return false;
+  const target=entry.taskId?taskById(entry.taskId):byId(entry.mailId);
+  Object.assign(target,entry.before);entry.undone=true;
+  record(entry.account,'撤销 · '+entry.title,{kind:'撤销',mailId:entry.mailId,taskId:entry.taskId,
+    undoOf:operationId,batchId:entry.batchId,relatedTask:entry.relatedTask});
+  return true;
+}
+change(byId(11),{view:'later',reminder:newReminder(snoozeTimes['明早 09:00'])},'移至稍后处理',{kind:'L2',reason:'非紧急出行提醒'});
+change(byId(10),{view:'archive'},'移入本地归档',{kind:'L2',reason:'命中订阅周报模板'});
 function dialog(title,html,g='spark',drawer=false) {
   sheet.className=drawer?'drawer':'';
   sheet.innerHTML=`<div class="sheetbar">${icon(g)}<h2 id="sheet-name">${title}</h2>${btn('close','关闭','close')}</div><div class="inner">${html}</div>`;
   if(!sheet.open)sheet.showModal();
   sheet.scrollTop=0;
 }
-function compose(ai=false){
+function toggleArchive(m,relatedTask){
+  const archived=m.view==='archive';
+  change(m,{view:archived?'inbox':'archive'},archived?'已移回收件箱':'已移入本地归档',{relatedTask});
+}
+function compose(ai=false,taskId=''){
   const m=message();
   if(!m)return;
-  const existing=edits.get(m.id)??m.draft;
+  const existing=m.draft;
   const suggested=replyText(m);
   dialog(ai?'AI 起草回复':'本地回复草稿',`<p>收件人　${esc(m.name)} &lt;${m.email}&gt;</p><h3>Re: ${esc(m.title)}</h3><textarea aria-label="回复正文" id="editor" placeholder="写下你的回复…">${esc(ai?suggested:existing)}</textarea><p>${ai?'预设回复示例，未调用模型。':''}仅在此页面暂存，刷新会重置，不会发送邮件。</p><div class="actions">${btn('close','取消','','plain')}${btn('save','保存草稿','draft','primary')}</div>`,'draft');
+  $('editor').dataset.taskId=taskId;
   $('editor').focus();
 }
-function activity(aid=account<0?(onBoard?0:message()?.account??0):account){
-  sheet.dataset.aid=aid;
-  const items=history.filter(a=>!a.manual&&byId(a.id).account===aid);
-  dialog('自动整理',`${account<0?`<label>选择自动整理账号<select id="activity-account">${accounts.map((a,i)=>`<option value="${i}" ${aid===i?'selected':''}>${a[0]}</option>`).join('')}</select></label>`:''}<div class="status">${icon('spark')}<span><b>L2 · ${automation[aid]?'运行中':'已暂停'}</b><br><small>${accounts[aid][0]}</small></span>${btn('pause',automation[aid]?'暂停':'恢复',automation[aid]?'pause':'play','secondary',aid)}</div>
-    <p>仅在 Dunlin 内整理，不改变网页邮箱。模拟一封新邮件，查看自动归档和撤销效果。</p>
+function activity(aid=account<0?(onBoard?0:message()?.account??0):account,filter='all'){
+  if(!accounts[aid]||!inAccount({account:aid}))return;
+  sheet.dataset.aid=aid;sheet.dataset.filter=filter;
+  const items=timeline.filter(a=>a.account===aid&&(filter==='all'||a.kind===filter));
+  const auto=items.filter(a=>a.kind==='L2'&&canUndo(a));
+  const tabs=[['all','全部活动'],['L2','L2 自动整理']].map(([key,name])=>
+    `<button data-do="activity-filter" data-value="${key}" aria-pressed="${filter===key}">${name}</button>`).join('');
+  dialog('活动记录',`${account<0?`<label>邮箱账号<select id="activity-account">${accounts.map((a,i)=>`<option value="${i}" ${aid===i?'selected':''}>${a[0]}</option>`).join('')}</select></label>`:''}
+    <div class="status">${icon('spark')}<span><b>L2 · ${automation[aid]?'运行中':'已暂停'}</b><br><small>${accounts[aid][0]}</small></span>${btn('pause',automation[aid]?'暂停':'恢复',automation[aid]?'pause':'play','secondary',aid)}</div>
+    <p>仅在 Dunlin 内整理，不改变网页邮箱。所有操作与通知均为本地模拟。</p>
     ${btn('simulate','模拟收到订阅周报','mail','primary',aid)}
-    <h3>今日活动 · ${accounts[aid][0]}</h3>
+    <div class="lane-tabs">${tabs}</div>
     <div>${items.map(a=>{
-      const m=byId(a.id),idx=history.indexOf(a);
-      return `<div class="row-action">${avatar(m)}<span><b>${a.title}</b><small>${m.name} · ${a.reason}</small><button class="text" data-do="read" data-value="${m.id}">查看原信</button></span>${a.undone?'<small>已撤销</small>':m[a.key]!==a.after?'<small>已更改</small>':btn('undo','撤销','','text',idx)}</div>`;
-    }).join('')||'<p>今天还没有自动整理记录。</p>'}</div>
-    ${items.some(a=>!a.undone)?btn('undo-all','撤销上方自动整理','undo','secondary'):''}${account<0&&automation.some(Boolean)?btn('pause-all','暂停所有账号的自动整理','pause','plain'):''}<p>示例数据仅用于交互演示，不会访问真实邮箱或 AI 服务。</p>`,'spark',true);
+      const m=byId(a.mailId),task=a.taskId&&taskById(a.taskId);
+      const detail=[task?.title||m?.name,a.reason,a.batchId&&'批次 '+a.batchId].filter(Boolean).join(' · ');
+      const link=task?btn('task-detail','查看任务','','text',task.taskId):m?btn('read','查看原信','','text',m.id):'';
+      const state=a.undone?'<small>已撤销</small>':a.after&&!a.locked?canUndo(a)?btn('undo','撤销','','text',a.operationId):'<small>已更改</small>':'';
+      return `<div class="row-action log-item" data-operation="${a.operationId}"><span><small>${a.time}　${a.kind}</small><b>${esc(a.title)}</b>${detail?`<small>${esc(detail)}</small>`:''}${link}</span>${state}</div>`;
+    }).join('')||'<p>今天还没有相关记录。</p>'}</div>
+    ${auto.length?btn('undo-all',`仅撤销 L2 自动整理（${auto.length}）`,'undo','secondary'):''}${account<0&&automation.some(Boolean)?btn('pause-all','暂停所有账号的自动整理','pause','plain'):''}`,'activity',true);
 }
 function resetList(){tab=0;query=search.value='';document.body.classList.remove('opened','reading');render(true);}
 function goHome(){account=-1;current=letters[0].id;switchView(preferences.dashboard);}
@@ -272,45 +320,57 @@ function act(action,value) {
     case 'back':document.body.classList.remove('reading');break;
     case 'up':orderChange(-1);break;
     case 'down':orderChange(1);break;
-    case 'star':change(m,'star',!m.star,m.star?'已取消星标':'已添加星标');break;
-    case 'unread':change(m,'unread',!m.unread,m.unread?'本地标为已读':'本地标为未读');break;
-    case 'resolve':change(m,'reply',false,'已移出待回复');break;
-    case 'archive':change(m,'view',m.view==='archive'?'inbox':'archive',m.view==='archive'?'已移回收件箱':'已移入本地归档');break;
+    case 'star':change(m,{star:!m.star},m.star?'已取消星标':'已添加星标');break;
+    case 'unread':change(m,{unread:!m.unread},m.unread?'本地标为已读':'本地标为未读');break;
+    case 'resolve':toggleReply(m);break;
+    case 'archive':toggleArchive(m);break;
     case 'snooze':
-      if(m.view==='later') change(m,'view','inbox','已恢复');
-      else dialog('稍后处理',`<p>将邮件移至“稍后处理”。本演示只预览所选时间。</p>${['今天 16:00','明早 09:00','下周一 09:00'].map(x=>btn('remind',x,'later','secondary',x)).join('')}`,'later');break;
-    case 'remind':m.remind=value;change(m,'view','later','稍后处理 · '+value);break;
+      if(m.view==='later') change(m,{view:'inbox'},'已恢复');
+      else dialog('稍后处理',`<p>将邮件移至“稍后处理”。可在原信中模拟到期。</p>${Object.keys(snoozeTimes).map(x=>btn('remind',x,'later','secondary',x)).join('')}`,'later');break;
+    case 'remind':change(m,{view:'later',reminder:newReminder(snoozeTimes[value])},'稍后处理 · '+value);break;
     case 'tags':dialog('修改本地标签',`<div>${Object.keys(palette).map(t=>`<button class="row-action" data-do="tag-set" data-value="${t}"><i class="pin" style="--c:${palette[t]}"></i><span>${t}</span>${icon(m.tag===t?'check':'right')}</button>`).join('')}</div>`,'tag');break;
-    case 'tag-set':change(m,'tag',value,'已更新标签');break;
-    case 'details':dialog('邮件详情',`<h3>${esc(m.title)}</h3><p>发件人　${m.email}<br>收件人　${accounts[m.account][1]}<br>收到于　${m.day} ${m.time}<br>本地位置　${folders[m.view][0]}</p>${m.file?`<div class="detail">${esc(m.file)} · ${m.size}<br><small>示例附件，仅展示文件信息</small></div>`:''}${m.completed?btn('reopen','重新打开待办','undo','secondary',m.id):btn('toggle-reply',m.reply?'移出待回复':'加入待回复','reply','secondary')}`,'mail');break;
-    case 'toggle-reply':change(m,'reply',!m.reply,m.reply?'已移出待回复':'已加入待回复');break;
+    case 'tag-set':change(m,{tag:value},'已更新标签');break;
+    case 'details':dialog('邮件详情',`<h3>${esc(m.title)}</h3><p>发件人　${m.email}<br>收件人　${accounts[m.account][1]}<br>收到于　${m.day} ${m.time}<br>本地位置　${folders[m.view][0]}</p>${m.file?`<div class="detail">${esc(m.file)} · ${m.size}<br><small>示例附件，仅展示文件信息</small></div>`:''}${m.dismissed?btn('reopen','重新关注邮件','undo','secondary',m.id):btn('toggle-reply',needsReply(m)?'移出待回复':'加入待回复','reply','secondary')}`,'mail');break;
+    case 'toggle-reply':toggleReply(m);break;
     case 'summary':{
       const el=document.querySelector('.summary p'),button=el.previousElementSibling;
       el.hidden=!el.hidden;button.setAttribute('aria-expanded',String(!el.hidden));button.lastElementChild.outerHTML=icon(el.hidden?'down':'up');break;
     }
     case 'draft':compose();break;
     case 'suggest':compose(true);break;
-    case 'save':m.draft=$('editor').value.trim();edits.delete(m.id);render();announce(m.draft?'已保存至本地演示草稿箱':'已清空这份草稿');break;
-    case 'automation':activity();break;
-    case 'pause-all':automation.fill(false);render();announce('所有账号已暂停自动整理');break;
-    case 'pause':automation[Number(value)]=!automation[Number(value)];render();activity(Number(value));break;
+    case 'save':{
+      const draft=$('editor').value.trim();
+      if(!change(m,{draft},draft?'已保存至本地演示草稿箱':'已清空这份草稿',{kind:'草稿',relatedTask:$('editor').dataset.taskId}))announce('草稿未更改');
+      break;
+    }
+    case 'activity-filter':activity(Number(sheet.dataset.aid),value);break;
+    case 'automation':activity(undefined,'L2');break;
+    case 'timeline':activity(value?Number(value):undefined);break;
+    case 'pause-all':
+      if(account!==-1)return;
+      automation.forEach((on,i)=>{if(on)record(i,'暂停 L2 自动整理');});
+      automation.fill(false);render();announce('所有账号已暂停自动整理');break;
+    case 'pause':{
+      const aid=Number(value);automation[aid]=!automation[aid];
+      record(aid,(automation[aid]?'恢复':'暂停')+' L2 自动整理');
+      render();activity(aid,sheet.dataset.filter);break;
+    }
     case 'simulate':{
       const a=Number(value),ok=automation[a];
-      const demo={...byId(10),account:a,draft:'',star:false,reply:false,review:false,completed:false,tag:'订阅',id:nextID++,time:'刚刚',title:`潮汐日报 · 订阅周报 ${letters.filter(x=>x.time==='刚刚').length+1}`,view:'inbox',unread:true};
+      const demo={...byId(10),account:a,draft:'',star:false,review:false,dismissed:false,tracking:true,reminder:null,tag:'订阅',id:nextID++,time:'刚刚',title:`潮汐日报 · 订阅周报 ${letters.filter(x=>x.time==='刚刚').length+1}`,view:'inbox',unread:true};
       letters.unshift(demo);
-      const delivery=notificationCenter.deliver(a,'mail',demo.id);
-      if(ok) change(demo,'view','archive','自动归档周报','命中订阅模板');
-      render();activity(a);
+      const delivery=notificationCenter.deliver(a,'mail',nextEventId());
+      if(ok) change(demo,{view:'archive'},'自动归档周报',{kind:'L2',reason:'命中订阅模板'});
+      render();activity(a,sheet.dataset.filter);
       const summary=ok?'新周报已自动归档。':'已暂停整理，新周报保留在收件箱。';
       sheet.querySelector('.inner p').textContent=summary+`模拟通知去向为${delivery.recipient}。`;break;
     }
     case 'undo':{
-      const idx=value==='last'?history.findIndex(a=>a.manual&&!a.batch&&!a.undone):Number(value);
-      if(idx>=0&&undo(idx)){render();if(sheet.open)activity(Number(sheet.dataset.aid));else announce('已撤销操作');}
-      else {sheet.close();announce('邮件已发生更改，保留当前状态');}break;
+      if(undo(value)){render();if(sheet.open)activity(Number(sheet.dataset.aid),sheet.dataset.filter);else announce('已撤销操作');}
+      else {sheet.close();announce('内容已发生更改，保留当前状态');}break;
     }
     case 'undo-all':{
-      let count=0;history.forEach((a,i)=>{if(!a.manual&&byId(a.id).account===Number(sheet.dataset.aid)&&undo(i))count++;});
+      const count=timeline.filter(a=>a.kind==='L2'&&a.account===Number(sheet.dataset.aid)).filter(a=>undo(a.operationId)).length;
       sheet.close();render();announce(`已撤销 ${count} 项整理，保留手动更改`);break;
     }
     case 'assistant':showAssistant();break;
@@ -337,10 +397,9 @@ document.addEventListener('click',e=>{
 });
 search.addEventListener('input',()=>searchFor(search.value));
 sheet.addEventListener('input',e=>{
-  if(e.target.id==='activity-account')activity(Number(e.target.value));
+  if(e.target.id==='activity-account')activity(Number(e.target.value),sheet.dataset.filter);
   if(e.target.id==='density')setPreference('dense',e.target.checked);
   if(e.target.id==='dashboard-switch')setPreference('dashboard',e.target.checked);
-  if(e.target.id==='editor')edits.set(current,e.target.value);
 });
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;

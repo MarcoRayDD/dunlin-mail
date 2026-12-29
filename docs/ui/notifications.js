@@ -7,7 +7,7 @@ const notificationCenter = (() => {
     {id:'travel',name:'出行助手',accounts:[0,3],state:'online'}
   ];
   const states = {online:'已连接',offline:'已断开',incompatible:'不支持通知',denied:'通知权限已撤销',declined:'拒绝接管'};
-  const labels = {mail:'新邮件',reminder:'稍后到期'};
+  const labels = {mail:'新邮件',reminder:'稍后到期',todo_due:'任务提醒'};
   const key = 'dunlin.preview.notifications.v1';
   const last = new Map();
   const decisions = new Map();
@@ -35,7 +35,7 @@ const notificationCenter = (() => {
   function resolve(aid){
     const cfg=settings[aid];
     if(!cfg.enabled)return {channel:'silent',title:'通知已关闭',reason:'保留邮件列表和未读角标。'};
-    if(!cfg.only)return {channel:'local',title:'Dunlin 本机提醒',reason:'新邮件和稍后到期提醒由本机发出。'};
+    if(!cfg.only)return {channel:'local',title:'Dunlin 本机提醒',reason:'新邮件、邮件稍后到期和任务提醒由本机发出。'};
     const client=clients.find(c=>c.id===cfg.target);
     if(client?.state==='online'&&client.accounts.includes(aid)){
       return {channel:'agent',id:client.id,title:client.name,reason:'仅此 Agent 提醒。Dunlin 不弹窗、不响铃。'};
@@ -62,6 +62,7 @@ const notificationCenter = (() => {
     const result={recipient,channel:route.channel,kind:labels[kind]};
     decisions.set(eventKey,result);
     last.set(aid,result);
+    record(aid,`${result.kind} → ${recipient}`,{kind:'通知路由',eventId,reason:route.reason});
     return result;
   }
   function switchControl(id,title,description,checked){
@@ -84,9 +85,9 @@ const notificationCenter = (() => {
     const client=clients.find(c=>c.id===cfg.target);
     const clientRows=clients.map(c=>`<option value="${c.id}" ${c===client?'selected':''} ${!c.accounts.includes(aid)?'disabled':''}>${c.name} · ${status(c,aid)}</option>`).join('');
     const options=$('notify-options');
-    options.innerHTML=`<label>邮箱账号<select id="notify-account">${accounts.map(([name],i)=>`<option value="${i}" ${i===aid?'selected':''}>${name}</option>`).join('')}</select></label>
+    options.innerHTML=`<label>邮箱账号<select id="notify-account">${accounts.map(([name],i)=>inScope(i)?`<option value="${i}" ${i===aid?'selected':''}>${name}</option>`:'').join('')}</select></label>
       <section class="delivery-state ${route.channel}" role="status">${icon(route.channel==='agent'?'spark':'bell')}<div><small>当前通知方式</small><h3>${route.title}</h3><p>${route.reason}</p></div></section>
-      ${switchControl('alerts-enabled','接收邮件通知','新邮件和稍后到期提醒',cfg.enabled)}
+      ${switchControl('alerts-enabled','接收邮件通知','新邮件、邮件稍后到期和任务提醒',cfg.enabled)}
       ${cfg.enabled?switchControl('agent-only','仅由已连接的 Agent 通知','只交给指定的 MCP 客户端，不向其他连接广播。',cfg.only):''}
       ${cfg.enabled&&cfg.only?`<label>接收通知的 Agent<select id="notify-client">${client?'':'<option selected disabled>原 Agent 不可用，请重新选择</option>'}${clientRows}</select></label>
         ${switchControl('notify-fallback','接管失败时改用本机提醒','关闭时保持静默。重连后只处理新事件。',cfg.fallback)}
